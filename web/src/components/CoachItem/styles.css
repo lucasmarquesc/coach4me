@@ -6,98 +6,137 @@
   overflow: hidden;
 }
 
+/* Cabeçalho (foto + nome + matéria) */
 .coach-item header {
-  padding: 3.2rem 2rem;
   display: flex;
   align-items: center;
+  padding: 3.2rem 2rem;
 }
 
 .coach-item header img {
   width: 8rem;
   height: 8rem;
   border-radius: 50%;
+  object-fit: cover;
 }
 
 .coach-item header div {
   margin-left: 2.4rem;
 }
 
-.coach-item header div strong {
+.coach-item header strong {
   font: 700 2.4rem Archivo;
   display: block;
   color: var(--color-text-title);
 }
 
-.coach-item header div span {
+.coach-item header span {
   font-size: 1.6rem;
   display: block;
   margin-top: 0.4rem;
+  color: var(--color-text-base);
 }
 
-.coach-item > p {
+/* Biografia */
+.coach-item p {
   padding: 0 2rem;
   font-size: 1.6rem;
   line-height: 2.8rem;
+  color: var(--color-text-base);
 }
 
+/* Rodapé (preço + botões) */
 .coach-item footer {
-  padding: 3.2rem 2rem;
+  margin-top: 3.2rem;
+  padding: 2.4rem;
   background: var(--color-box-footer);
   border-top: 1px solid var(--color-line-in-white);
-  margin-top: 3.2rem;
+
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  gap: 1.2rem; /* espaço entre botões */
+}
+
+.coach-item footer p {
+  font-size: 1.6rem;
+  color: var(--color-text-complement);
 }
 
 .coach-item footer p strong {
-  color: var(--color-primary);
-  font-size: 1.6rem;
   display: block;
+  color: var(--color-primary);
+  font-size: 1.8rem;
 }
 
+/* Botões principais */
 .coach-item footer a {
-  width: 20rem;
   height: 5.6rem;
-  background: var(--color-secondary);
-  color: var(--color-button-text);
-  border: 0;
   border-radius: 0.8rem;
-  cursor: pointer;
   font: 700 1.4rem Archivo;
   display: flex;
   align-items: center;
-  justify-content: space-evenly;
-  transition: 0.2s;
+  justify-content: center;
+  color: var(--color-button-text);
   text-decoration: none;
+  transition: filter 0.2s;
 }
 
+.coach-item footer a img {
+  margin-right: 1.6rem;
+}
+
+/* WhatsApp */
+.coach-item footer a[href*="wa.me"] {
+  background: #04d361;
+}
+
+/* Instagram */
+.coach-item footer a[href*="instagram"] {
+  background: #E1306C;
+}
+
+/* LinkedIn */
+.coach-item footer a[href*="linkedin"] {
+  background: #0077B5;
+}
+
+/* Hover */
 .coach-item footer a:hover {
-  background: var(--color-secondary-dark);
+  filter: brightness(90%);
 }
 
+/* Responsividade: alinha os botões lado a lado em telas largas */
 @media (min-width: 700px) {
-  .coach-item header,
   .coach-item footer {
-    padding: 3.2rem;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.6rem;
   }
 
-  .coach-item > p {
-    padding: 0 3.2rem;
-  }
-
-  .coach-item footer p strong {
-    display: initial;
-    margin-left: 1.6rem;
-  }
-
-  .coach-item footer button {
-    width: 24.5rem;
+  .coach-item footer p {
+    margin-right: auto;
     font-size: 1.6rem;
-    justify-content: center;
   }
 
-  .coach-item footer button img {
-    margin-right: 1.6rem;
+  .coach-item footer a {
+    flex: 1;
+    max-width: 180px;
   }
+}
+/* ==== Padroniza o tamanho dos ícones ==== */
+.coach-item footer a img {
+  width: 22px;
+  height: 22px;
+  margin-right: 1rem;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+/* Ajuste de texto para alinhar verticalmente com o ícone */
+.coach-item footer a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
 }

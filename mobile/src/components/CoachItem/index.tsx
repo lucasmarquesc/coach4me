@@ -6,6 +6,8 @@ import { RectButton } from 'react-native-gesture-handler';
 import heartOutlineIcon from '../../assets/images/icons/heart-outline.png'
 import unfavoriteIcon from '../../assets/images/icons/unfavorite.png'
 import whatsappIcon from '../../assets/images/icons/whatsapp.png'
+import instagramIcon from '../../assets/images/icons/instagram (1).png'
+import linkedinIcon from '../../assets/images/icons/linkedin.png'
 import api from '../../services/api';
 
 import styles from './styles';
@@ -18,6 +20,8 @@ export interface Coach {
   name: string;
   subject: string;
   whatsapp: string;
+  instagram?: string;
+  linkedin?: string;
 }
 
 interface CoachItemProps {
@@ -34,6 +38,22 @@ const CoachItem: React.FC<CoachItemProps> = ({ coach, favorited }) => {
     });
 
     Linking.openURL(`whatsapp://send?phone=${coach.whatsapp}`);
+  }
+
+  function handleLinkToInstagram() {
+    api.post('connections', {
+      coach_id: coach.id,
+    });
+
+    Linking.openURL(`${coach.instagram}`);
+  }
+
+  function handleLinkToLinkedin() {
+    api.post('connections', {
+      coach_id: coach.id,
+    });
+
+    Linking.openURL(`${coach.linkedin}`);
   }
 
   async function handleToggleFavorite() {
@@ -64,21 +84,7 @@ const CoachItem: React.FC<CoachItemProps> = ({ coach, favorited }) => {
 
   return (
     <View style={styles.container}>
-      <View style={styles.profile}>
-        <Image 
-          style={styles.avatar}
-          source={{ uri: coach.avatar }}
-        />
-
-        <View style={styles.profileInfo}>
-          <Text style={styles.name}>{coach.name}</Text>
-          <Text style={styles.subject}>{coach.subject}</Text>
-        </View>
-      </View>
-
-      <Text style={styles.bio}>
-        {coach.bio}
-      </Text>
+      {/* ... (profile e bio) ... */}
 
       <View style={styles.footer}>
         <Text style={styles.price}>
@@ -86,6 +92,7 @@ const CoachItem: React.FC<CoachItemProps> = ({ coach, favorited }) => {
           <Text style={styles.priceValue}>R$ {coach.cost}</Text>
         </Text>
 
+        {/* --- ESTRUTURA MODIFICADA --- */}
         <View style={styles.buttonsContainer}>
           <RectButton 
             onPress={handleToggleFavorite}
@@ -94,20 +101,43 @@ const CoachItem: React.FC<CoachItemProps> = ({ coach, favorited }) => {
               isFavorited ? styles.favorited : {}
             ]}
           >
-            { isFavorited
-              ? <Image source={unfavoriteIcon} />
-              : <Image source={heartOutlineIcon} />
-            }
+            <Image source={isFavorited ? unfavoriteIcon : heartOutlineIcon} style={styles.icon}/>
           </RectButton>
 
-          <RectButton onPress={handleLinkToWhatsapp} style={styles.contactButton}>
-            <Image source={whatsappIcon} />
-            <Text style={styles.contactButtonText}>Entrar em contato</Text>
-          </RectButton>
+          {/* Botões sociais agora são irmãos do "Favorite" */}
+          {coach.whatsapp && (
+            <RectButton 
+              onPress={handleLinkToWhatsapp} 
+              style={[styles.contactButton, styles.whatsappButton]} 
+            >
+              <Image source={whatsappIcon} style={styles.icon}/>
+              <Text style={styles.contactButtonText}>WhatsApp</Text>
+            </RectButton>
+          )}
+
+          {coach.instagram && (
+            <RectButton 
+              onPress={handleLinkToInstagram} 
+              style={[styles.contactButton, styles.instagramButton]}
+            >
+              <Image source={instagramIcon} style={styles.icon}/>
+              <Text style={styles.contactButtonText}>Instagram</Text>
+            </RectButton>
+          )}
+
+          {coach.linkedin && (
+            <RectButton 
+              onPress={handleLinkToLinkedin} 
+              style={[styles.contactButton, styles.linkedinButton]}
+            >
+              <Image source={linkedinIcon} style={styles.icon}/>
+              <Text style={styles.contactButtonText}>LinkedIn</Text>
+            </RectButton>
+          )}
         </View>
+        {/* --- FIM DA ESTRUTURA MODIFICADA --- */}
+
       </View>
-
-
     </View>
   );
 }

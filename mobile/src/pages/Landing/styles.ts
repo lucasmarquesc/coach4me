@@ -10,6 +10,7 @@ const styles = StyleSheet.create({
 
   banner: {
     width: '100%',
+    height: 300,
     resizeMode: 'contain',
   },
 
@@ -52,6 +53,18 @@ const styles = StyleSheet.create({
     fontFamily: 'Archivo_700Bold',
     color: '#fff',
     fontSize: 20,
+  },
+
+  icon: {
+    width: 40,
+    height: 40,
+    resizeMode: 'contain',
+  },
+
+  heartIcon: {
+    width: 15,
+    height: 15,
+    resizeMode: 'contain',
   },
 
   totalConnections: {

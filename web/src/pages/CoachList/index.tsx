@@ -17,8 +17,15 @@ function CoachList() {
   const [time, setTime] = useState('');
 
   async function searchCoaches(e: FormEvent) {
-    e.preventDefault();
+  e.preventDefault();
 
+  // Validação dos campos
+  if (!subject || !week_day || !time) {
+    alert('Por favor, preencha todos os campos antes de buscar.');
+    return;
+  }
+
+  try {
     const response = await api.get('classes', {
       params: {
         subject,
@@ -28,7 +35,11 @@ function CoachList() {
     });
 
     setCoaches(response.data);
+  } catch (error) {
+    alert('Erro ao buscar coachs. Tente novamente.');
   }
+}
+
 
   return (
     <div id="page-coach-list" className="container">

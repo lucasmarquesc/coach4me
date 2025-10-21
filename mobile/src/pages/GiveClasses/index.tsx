@@ -17,7 +17,7 @@ function GiveClasses() {
   return (
     <View style={styles.container}>
       <ImageBackground 
-        resizeMode='contain' 
+        resizeMode='cover' 
         source={giveClassesBackgroundImage} 
         style={styles.content}
       >

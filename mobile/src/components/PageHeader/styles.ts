@@ -26,6 +26,15 @@ const styles = StyleSheet.create({
     maxWidth: 180,
     marginVertical: 40,
   },
+  backIcon: {
+    width: 24, 
+    height: 24, 
+  },
+
+  logo: {
+    width: 60, 
+    height: 60, 
+  },
 });
 
 export default styles;

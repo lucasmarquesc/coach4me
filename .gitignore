@@ -1,0 +1,13 @@
+# Dependências
+node_modules/
+
+# Caches
+.cache/
+
+# Arquivos de Build
+build/
+dist/
+
+# Logs
+npm-debug.log*
+yarn-error.log*

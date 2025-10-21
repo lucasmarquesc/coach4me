@@ -1,6 +1,7 @@
 import { StyleSheet } from "react-native";
 
 const styles = StyleSheet.create({
+  // --- PARTES ORIGINAIS MANTIDAS ---
   container: {
     backgroundColor: '#fff',
     borderWidth: 1,
@@ -67,8 +68,10 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
 
+  // --- PARTES MODIFICADAS ---
   buttonsContainer: {
     flexDirection: 'row',
+    flexWrap: 'wrap', // Permite que os botões quebrem a linha
     marginTop: 16,
   },
 
@@ -79,31 +82,55 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: 8,
+    marginRight: 8, // Espaço à direita
+    marginBottom: 8, // Espaço abaixo (para quando quebrar a linha)
   },
 
   favorited: {
     backgroundColor: '#e33d3d',
   },
 
+  // Estilo base para os botões de contato
   contactButton: {
-    backgroundColor: '#04d361',
-    flex: 1,
     height: 56,
     borderRadius: 8,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
+    paddingHorizontal: 16,
+    marginBottom: 8,
     marginRight: 8,
+    
+    flexGrow: 1,      // Permite que o botão cresça
+    flexBasis: '40%', // Define um "tamanho" base, ajudando no wrap
+    minWidth: 140,    // Largura mínima para não ficar muito pequeno
   },
 
   contactButtonText: {
     color: '#fff',
     fontFamily: 'Archivo_700Bold',
-    fontSize: 16,
-    marginLeft: 16,
+    fontSize: 14, // Fonte levemente menor para caber melhor
+    marginLeft: 12,
+  },
+  
+  // --- ESTILOS NOVOS ---
+  whatsappButton: {
+    backgroundColor: '#04d361',
   },
 
+  instagramButton: {
+    backgroundColor: '#E1306C', // Cor do Instagram
+  },
+
+  linkedinButton: {
+    backgroundColor: '#0077B5', // Cor do LinkedIn
+  },
+
+  icon: {
+    width: 20, // Ícones levemente menores
+    height: 20, 
+    resizeMode: 'contain',
+  },
 
 });
 

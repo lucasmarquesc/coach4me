@@ -3,10 +3,11 @@ import React from 'react';
 import Routes from './routes';
 
 import './assets/styles/global.css';
+import AppRoutes from './routes';
 
 function App() {
   return (
-    <Routes />
+    <AppRoutes />
   );
 }
 

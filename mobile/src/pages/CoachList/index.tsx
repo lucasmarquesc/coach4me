@@ -3,6 +3,7 @@ import { ScrollView, View, Text, TextInput } from 'react-native';
 import { BorderlessButton, RectButton } from 'react-native-gesture-handler';
 import { Feather } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Picker } from '@react-native-picker/picker';
 
 import api from '../../services/api';
 
@@ -45,7 +46,18 @@ function CoachList() {
 
   async function handleFiltersSubmit() {
     loadFavorites();
+     if (!subject || !week_day || !time) {
+      alert('Preencha todos os campos antes de filtrar');
+      return;
+    }
 
+    // converte para número
+    const weekDayNumber = Number(week_day);
+
+    if (isNaN(weekDayNumber) || weekDayNumber < 0 || weekDayNumber > 6) {
+      alert('Digite um número de 0 a 6 para o dia da semana');
+      return;
+    }
     const response = await api.get('classes', {
       params: {
         subject,
@@ -81,14 +93,14 @@ function CoachList() {
 
             <View style={styles.inputGroup}>
               <View style={styles.inputBlock}>
-                <Text style={styles.label}>Dia da semana</Text>
-                <TextInput
-                  style={styles.input}
-                  value={week_day}
-                  onChangeText={text => setWeekDay(text)}
-                  placeholder="Qual o dia?"
-                  placeholderTextColor="#c1bccc"
-                />
+                <Text style={styles.label}>Dia da semana</Text>                
+                  <TextInput
+                    style={styles.input}
+                    value={week_day}
+                    onChangeText={text => setWeekDay(text)}
+                    placeholder="Qual o dia?"
+                    placeholderTextColor="#c1bccc"
+                  />                                  
               </View>
 
               <View style={styles.inputBlock}>

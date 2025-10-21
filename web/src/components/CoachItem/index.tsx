@@ -3,6 +3,8 @@ import React from 'react';
 import api from '../../services/api';
 
 import whatsappIcon from '../../assets/images/icons/whatsapp.svg';
+import instagramIcon from '../../assets/images/icons/instagram.svg';
+import linkedinIcon from '../../assets/images/icons/linkedin.svg';
 
 import './styles.css';
 
@@ -14,6 +16,8 @@ export interface Coach {
   name: string;
   subject: string;
   whatsapp: string;
+  instagram?: string;
+  linkedin?: string;
 }
 
 interface CoachItemProps {
@@ -52,6 +56,31 @@ const CoachItem: React.FC<CoachItemProps> = ({ coach }) => {
           <img src={whatsappIcon} alt="Whatsapp"/>
           Entrar em contato
         </a>
+        
+        {coach.instagram && (
+          <a 
+            target="_blank" 
+            rel="noopener noreferrer"
+            href={coach.instagram}
+            style={{ background: '#E1306C' }} 
+          >
+            <img src={instagramIcon} alt="Instagram"/>
+            Instagram
+          </a>
+        )}
+
+      
+        {coach.linkedin && (
+          <a 
+            target="_blank" 
+            rel="noopener noreferrer"
+            href={coach.linkedin}
+            style={{ background: '#0077B5' }}
+          >
+            <img src={linkedinIcon} alt="LinkedIn"/>
+            LinkedIn
+          </a>
+        )}
       </footer>
     </article>
   );

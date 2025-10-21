@@ -1,18 +1,19 @@
 import React from 'react';
-import { BrowserRouter, Route } from 'react-router-dom';
-
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Landing from './pages/Landing';
 import CoachList from './pages/CoachList';
 import CoachForm from './pages/CoachForm';
 
-function Routes() {
+function AppRoutes() {
   return (
     <BrowserRouter>
-      <Route path="/" exact component={Landing} />
-      <Route path="/study" component={CoachList} />
-      <Route path="/give-classes" component={CoachForm} />
+      <Routes>
+        <Route path="/" element={<Landing />} />
+        <Route path="/study" element={<CoachList />} />
+        <Route path="/give-classes" element={<CoachForm />} />
+      </Routes>
     </BrowserRouter>
   );
 }
 
-export default Routes;
+export default AppRoutes;

@@ -46,7 +46,7 @@ function Landing() {
           onPress={handleNavigateToStudyPage}
           style={[styles.button, styles.buttonPrimary]}
         >
-          <Image source={studyIcon} />
+          <Image source={studyIcon} style={styles.icon}/>
 
           <Text style={styles.buttonText}>Estudar</Text>
         </RectButton>
@@ -55,7 +55,7 @@ function Landing() {
           onPress={handleNavigateToGiveClassesPage} 
           style={[styles.button, styles.buttonSecondary]}
         >
-          <Image source={giveClassesIcon} />
+          <Image source={giveClassesIcon} style={styles.icon}/>
 
           <Text style={styles.buttonText}>Dar aulas</Text>
         </RectButton>
@@ -63,7 +63,7 @@ function Landing() {
 
       <Text style={styles.totalConnections}>
         Total de {totalConnections} conexões já realizadas {' '}
-        <Image source={heartIcon} />
+        <Image source={heartIcon} style={styles.heartIcon} />
       </Text>
     </View>
   );

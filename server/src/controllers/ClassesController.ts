@@ -49,7 +49,9 @@ export default class ClassesController {
       bio,
       subject,
       cost,
-      schedule
+      schedule,
+      instagram, 
+      linkedin
     } = request.body;
   
     const trx = await db.transaction();
@@ -60,6 +62,8 @@ export default class ClassesController {
         avatar,
         whatsapp,
         bio,
+        instagram,
+        linkedin
       });
     
       const coach_id = insertedCoachesIds[0];

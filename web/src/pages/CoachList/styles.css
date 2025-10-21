@@ -44,20 +44,25 @@
 @media (min-width: 700px) {
   #page-coach-list {
     max-width: 100%;
+    position: relative;
   }
 
   #search-coaches {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+     grid-template-columns: 2fr 2fr 1fr 1fr;
     column-gap: 16px;
     position: absolute;
     bottom: -28px;
+    margin-top: 0;
+    align-items: end
   }
 
-  #search-coaches .input-block + .input-block,
-  #search-coaches .select-block + .select-block {
-    margin-top: 0;
+  #search-coaches .input-block,
+  #search-coaches .select-block {
+    margin-top: 0; /* remove espaçamentos extras */
+    width: 100%; /* ocupa toda a coluna */
   }
+
 
   #page-coach-list main {
     padding: 3.2rem 0;

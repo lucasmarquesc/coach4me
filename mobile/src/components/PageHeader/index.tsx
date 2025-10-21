@@ -24,10 +24,10 @@ const PageHeader: React.FC<PageHeaderProps> = ({ title, headerRight, children })
     <View style={styles.container}>
       <View style={styles.topBar}>
         <BorderlessButton onPress={handleGoBack}>
-          <Image source={backIcon} resizeMode="contain" />
+          <Image source={backIcon} resizeMode="contain" style={styles.backIcon}/>
         </BorderlessButton>
 
-        <Image source={logoImg} resizeMode="contain" />
+        <Image source={logoImg} resizeMode="contain" style={styles.logo}/>
       </View>
 
       <View style={styles.header}>
