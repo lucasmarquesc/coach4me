@@ -1,68 +1,66 @@
-# Coach4me
+# Feature: Adição de Links Sociais ao Perfil (Coach4Me)
 
-### Um app completo com back-end, front-end e versão mobile, desenvolvido na Especialização em Desenvolvimento Web e Mobile do [Instituto Federal de Educação, Ciência e Tecnologia do Sudeste de Minas Gerais - Campus Rio Pomba](https://www.ifsudestemg.edu.br/riopomba).
+Este documento descreve as alterações implementadas para a tarefa de adicionar links de redes sociais (Instagram e LinkedIn) ao perfil dos "coaches".
 
-## Tecnologias envolvidas:
-- Axios
-- Expo
-- Figma
-- Imnsonia
-- Next.JS
-- Node.JS
-- React
-- React-native
-- SQLite
-- Visual Studio Code
-- Yarn
+Conforme a solicitação, as alterações foram aplicadas nos módulos `server` (para persistência dos dados) e `web` (para a interface do usuário), deixando o módulo `mobile` inalterado por enquanto.
 
-## Projeto no Figma
+---
 
-A versão do projeto Web no Figma pode ser acessado clicando [aqui](https://www.figma.com/file/d4ky2gqo1qg2VCWK8iyrya/Coach-4-Me-Web?node-id=0%3A1) e a versão Mobile pode ser acessada clicando [aqui](https://www.figma.com/file/P2oCrdJyOlt4J7zz12CktZ/Coach-4-Me-Mobile).
+## 1. Alterações no Módulo `server`
 
-## Execução do projeto
+Para que os links pudessem ser salvos e consultados, o backend foi atualizado.
 
-Tenha a certeza de ter instalado o Node.JS e o Yarn no seu computador. Para verificar, digite no terminal ```node -v``` e ```yarn -v```. Se não tiver, instale o Node.JS (recomendamos a versão 20.x.x) e o Yarn seguindo as instruções do site [Node.JS](https://nodejs.org/en/download/) e [Yarn](https://classic.yarnpkg.com/lang/en/docs/install/#windows-stable).
+### Banco de Dados
 
-### Versão Back-end (Server)
+* Foi criada uma nova *migration* do Knex (`...add_social_links_to_users` ou `..._to_coaches`) para adicionar as seguintes colunas à tabela `coaches`:
+    * `instagram` (string)
+    * `linkedin` (string)
 
-Para executar o projeto Back-end, basta abrir um novo terminal no VS Code e acessar o diretório server e digitar no terminal ```npm start```. O servidor executará em segundo plano.
+* **Comando para rodar a migração:**
+    ```bash
+    yarn knex:migrate:latest
+    ```
 
-### Versão Web
+### API (<code>src/controllers/ClassesController.ts</code>)
 
-Para executar o projeto Web, basta abrir um novo terminal no VS Code e acessar o diretório web e digitar no terminal ```npm start```. O app deverá executará automaticamente no navegador padrão.
+* **Método `create`:**
+    * A função foi atualizada para receber `instagram` e `linkedin` do `request.body`.
+    * Esses valores agora são incluídos no `insert` dentro da tabela `coaches` durante a transação de criação de aula.
 
-### Versão Mobile
+* **Método `index`:**
+    * Nenhuma alteração foi necessária. A consulta `SELECT` já utilizava `coaches.*`, que automaticamente inclui as novas colunas `instagram` e `linkedin` na resposta da API.
 
-Para executar o projeto Mobile, basta abrir um novo terminal no VS Code e acessar o diretório mobile e digitar no terminal ```npm start```. O terminal responderá com um QR Code e opções para executar o app no Android ou na web. Para executar no Android, execute antes o emulador do Android Studio e depois escolha a opção `a`. Para executar na web, escolha a opção `w`. A melhor opção é instalar o [Expo](https://expo.dev/) no smartphone e executar o projeto Mobile diretamente no seu celular lendo o QR Code gerado.
+---
 
-## Solução de problemas para versões antigas do Node.JS
+## 2. Alterações no Módulo `web`
 
-### Versões incorretas dos pacotes usados
+A interface web foi modificada para permitir que os coaches cadastrem seus links e que os alunos os visualizem.
 
-No início dos vídeos é mostrada a versão dos pacotes que devem ser instalados. Quando os vídeos foram gravados as versões eram outras, mas pode acontecer de você estar acompanhando essas vídeo-aulas e as versões atuais dos pacotes apresentarem erros e inconsistências. Se precisar fazer downgrade do NPM digitar no terminal
+### Página `CoachForm` (Dar Aulas)
 
-```
-npm install -g npm@3.10.10
-```
+* **Formulário:** Foram adicionados dois novos componentes `<Input>` ao formulário de "Seus dados":
+    * Input para "Instagram" (com placeholder ex: `https://instagram.com/seu_usuario`)
+    * Input para "LinkedIn" (com placeholder ex: `https://linkedin.com/in/seu_usuario`)
 
-por exemplo, instalará essa versão específica. Mas só faça isso se tudo o mais não funcionar. Veja antes a versão que está instalada digitando no terminal
+* **Estado:** O estado do componente foi atualizado para armazenar os valores de `instagram` e `linkedin`.
 
-```
-npm -v
-```
+* **Submissão:** A função `handleCreateClass` (disparada no `onSubmit`) foi atualizada para enviar os novos campos `instagram` e `linkedin` no corpo da requisição `POST` para a API (`/classes`).
 
-e, caso necessário, tente fazer o downgrade.
+### Componente `CoachItem` (Listagem "Estudar")
 
-### O app não abre no smartphone ao ler o QR Code no Expo
+* **Interface:** A interface `Coach` foi atualizada para incluir os novos campos opcionais:
+    ```typescript
+    export interface Coach {
+      // ... campos existentes
+      instagram?: string;
+      linkedin?: string;
+    }
+    ```
 
-Verifique a versão atual da SDK do Yarn e atualize-a para a versão 45.0.0 digitando no terminal ```expo upgrade``` ou para uma mais atual, caso esteja disponível.
+* **Layout (Footer):** Foram adicionados novos botões (`<a>`) ao `footer` do card:
+    * Um botão para "Instagram" (com cor `#E1306C`).
+    * Um botão para "LinkedIn" (com cor `#0077B5`).
 
-### Após atualizar a versão da SDK do Yarn podem aparecer novos erros
+* **Renderização Condicional:** Os botões só são exibidos na tela se o `coach` respectivo possuir um link cadastrado (`coach.instagram && ...`).
 
-Confira o IP do server no arquivo de configuração do axios. Em seguida reinicie o server. Alguns warnings podem continuar aparecendo, mas o app deve executar normalmente.
-
-### Mensagens de erro do VS Code em tags de HTML
-
-Experimente desabilitar o ESLint.
-
-
+* **Funcionalidade:** Os botões usam `target="_blank"` para abrir o link em uma nova aba do navegador.
