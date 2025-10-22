@@ -6,7 +6,7 @@ import { RectButton } from 'react-native-gesture-handler';
 import heartOutlineIcon from '../../assets/images/icons/heart-outline.png'
 import unfavoriteIcon from '../../assets/images/icons/unfavorite.png'
 import whatsappIcon from '../../assets/images/icons/whatsapp.png'
-import instagramIcon from '../../assets/images/icons/instagram (1).png'
+import instagramIcon from '../../assets/images/icons/instasocial.png'
 import linkedinIcon from '../../assets/images/icons/linkedin.png'
 import api from '../../services/api';
 
@@ -84,8 +84,23 @@ const CoachItem: React.FC<CoachItemProps> = ({ coach, favorited }) => {
 
   return (
     <View style={styles.container}>
-      {/* ... (profile e bio) ... */}
+    
+      <View style={styles.profile}>
+        <Image 
+          style={styles.avatar}
+          source={{ uri: coach.avatar }}
+        />
 
+        <View style={styles.profileInfo}>
+          <Text style={styles.name}>{coach.name}</Text>
+          <Text style={styles.subject}>{coach.subject}</Text>
+        </View>
+      </View>
+
+      <Text style={styles.bio}>
+        {coach.bio}
+      </Text>
+      
       <View style={styles.footer}>
         <Text style={styles.price}>
           Preço/hora {'   '}
